@@ -1,26 +1,31 @@
 @import "tailwindcss";
 
+/* 따뜻한 라이트 톤 하나로 고정해요. (다크 모드에서 크림색 배경 위 글자가 안 보이는 문제 방지) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --background: #fff8f0;
+  --foreground: #3a2a22;
+  --muted: #8b6f62;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-muted: var(--muted);
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  font-family: var(--font-sans);
+  /* 크림 → 연한 살구 그라데이션 위에 은은한 빛 번짐 두 개.
+     글래스 카드 뒤로 색 변화가 비쳐야 유리 느낌이 살아나요. */
+  background-color: var(--background);
+  background-image:
+    radial-gradient(60% 45% at 10% 0%, rgb(255 222 196 / 0.75), transparent 70%),
+    radial-gradient(55% 40% at 100% 85%, rgb(250 200 178 / 0.6), transparent 70%),
+    linear-gradient(170deg, #fffaf3 0%, #fdeee2 50%, #fadfcf 100%);
+  background-attachment: fixed;
+  word-break: keep-all;
 }
