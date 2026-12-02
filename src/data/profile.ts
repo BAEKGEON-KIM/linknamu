@@ -1,7 +1,7 @@
 export type Profile = {
   name: string;
   bio: string;
-  /** public/ 아래 이미지 경로. 비워 두면 이름 첫 글자로 대체돼요. */
+  /** public/ 아래 이미지 경로 또는 외부 이미지 URL. 비워 두면 이름 첫 글자로 대체돼요. */
   image?: string;
 };
 
@@ -12,11 +12,11 @@ export type LinkItem = {
   url: string;
 };
 
-// TODO: 보여 주기용 더미 값이에요. 실제 내 정보로 바꿔 주세요.
 export const profile: Profile = {
   name: "김백건",
-  bio: "개발자 꿈나무",
-  image: "/profile-placeholder.svg",
+  bio: "풀스택 개발자 | 요즘에는 AI 개발에 관심이 많아요.",
+  // 화면에 보이는 최대 크기(sm 이상 144px)보다 넉넉하게 잡아 선명하게 보여요.
+  image: "https://placehold.co/192x192/orange/white",
 };
 
 // TODO: 보여 주기용 더미 값이에요. 실제 내 링크로 바꿔 주세요.
